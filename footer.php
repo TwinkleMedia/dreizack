@@ -84,6 +84,7 @@
           <span class="text-white/85 font-heading font-semibold text-[14.5px]">Services</span>
           <a href="./service-refurbishment-program.php" class="text-white/65 hover:text-dreizack-gold text-[14px] transition-colors w-fit pl-3">Refurbishment Program</a>
           <a href="./service-formwork-redesigning.php" class="text-white/65 hover:text-dreizack-gold text-[14px] transition-colors w-fit pl-3">Formwork Re-designing</a>
+          <a href="./service-rental-Formwork.php" class="text-white/65 hover:text-dreizack-gold text-[14px] transition-colors w-fit pl-3">Rental of Aluminium Formwork</a>
         </div>
 
         <a href="./contactUs.php" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit mt-1">Contact Us</a>
