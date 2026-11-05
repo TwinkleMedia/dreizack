@@ -1,3 +1,32 @@
+<?php
+function ico($d,$c='w-6 h-6'){return '<svg class="'.$c.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';}
+
+$feats = [
+ ['Existing system review','Review available panels, components and existing layouts to understand what can be retained, modified or reconfigured.','<path d="M4 19 19 4"/><path d="m6 6 12 12"/><path d="M4 4h5v5"/><path d="M15 15h5v5"/>'],
+ ['Requirement analysis','Translate project geometry and construction requirements into practical formwork design considerations.','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
+ ['Layout re-design','Develop revised layouts around the required geometry, sequence and available formwork components.','<path d="M5 19 19 5"/><path d="M7 5h12v12"/><path d="M5 5v14h14"/>'],
+ ['Panel optimisation','Look for opportunities to organise panel sizes and configurations for practical handling and repeat use.','<path d="M4 17h16"/><path d="M4 7h16"/><path d="M8 3v18"/><path d="M16 3v18"/>'],
+ ['Modification planning','Identify areas where existing components may need modification or additional elements to meet the revised design.','<path d="M4 18 18 4"/><path d="m14 4 4 4"/><path d="M5 19h5"/>'],
+ ['Design review','Review the proposed configuration before it moves toward fabrication, modification or site implementation.','<path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/>'],
+];
+$steps = [
+ ['Review','Understand the existing system, drawings, components and project inputs.'],
+ ['Analyse','Identify constraints, gaps and opportunities within the current arrangement.'],
+ ['Re-design','Develop the revised configuration around the project requirements.'],
+ ['Implement','Take the approved design forward for modification, preparation or site use.'],
+];
+$benefits = [
+ ['Better use of existing equipment','Reconsider existing panels and components around the needs of the current project.','<path d="M12 3v18"/><path d="M3 12h18"/>'],
+ ['Practical site planning','Consider handling, sequencing and repeat use while developing the revised arrangement.','<path d="M4 12h16"/><path d="m12 4 8 8-8 8"/>'],
+ ['Project-specific adaptation','Shape the formwork configuration around the actual project rather than relying on a one-size-fits-all arrangement.','<path d="M6 3v18"/><path d="M18 3v18"/><path d="M3 8h18"/><path d="M3 16h18"/>'],
+];
+$apps = [
+ ['Changed floor plans','<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18"/>'],
+ ['New building geometry','<path d="M4 20V10l16-6v16"/>'],
+ ['Existing inventory','<rect x="7" y="2" width="10" height="20" rx="1"/>'],
+ ['Construction changes','<circle cx="12" cy="12" r="8"/>'],
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,566 +61,199 @@ tailwind.config = {
 };
 </script>
 
-<!-- ============ ANIMATIONS (CSS) ============ -->
 <style>
-  /* Scroll progress bar */
-  #scrollProgress {
-    position: fixed; top: 0; left: 0; height: 3px; width: 100%;
-    background: #FFCC29;
-    transform-origin: 0 50%; transform: scaleX(0);
-    z-index: 60; pointer-events: none;
-  }
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:72px}
+  #scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;background:#FFCC29;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 
-  /* Hero: background eases in, text rises in one after another on page load.
-     (Rise is applied to wrappers, not the buttons, so button hover lift keeps working.) */
-  .hero-zoom { animation: heroZoom 9s ease-out both; }
-  @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
-  .hero-rise { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--hd, 0ms); }
-  @keyframes heroRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .panel-grid{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px}
 
-  /* Scroll reveals (uses `translate`/`scale` so Tailwind hover transforms are untouched) */
-  .js-anim .reveal {
-    opacity: 0;
-    translate: 0 28px;
-    transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms),
-                translate .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms),
-                scale .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
-  }
-  .js-anim .reveal.from-left  { translate: -36px 0; }
-  .js-anim .reveal.from-right { translate: 36px 0; }
-  .js-anim .reveal.pop        { translate: 0 14px; scale: .9; }
-  .js-anim .reveal.in { opacity: 1; translate: 0 0; scale: 1; }
+  .hero-zoom{animation:heroZoom 12s ease-out both}
+  @keyframes heroZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+  .hero-rise{animation:heroRise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--hd,0ms)}
+  @keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-  /* Icons: small pop after their card lands */
-  .js-anim .icon-pop { scale: .6; transition: scale .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d, 0ms) + 250ms); }
-  .js-anim .in .icon-pop { scale: 1; }
+  .js-anim .reveal{opacity:0;translate:0 24px;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  .js-anim .reveal.in{opacity:1;translate:0 0}
 
-  /* Respect "reduce motion" */
-  @media (prefers-reduced-motion: reduce) {
-    .hero-zoom, .hero-rise { animation: none; }
-    .js-anim .reveal, .js-anim .icon-pop {
-      opacity: 1 !important; translate: none !important; scale: 1 !important; transition: none !important;
-    }
+  .tile:hover .tile-icon{background:#FFCC29;color:#00482D}
+  :focus-visible{outline:2px solid #FFCC29;outline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero-zoom,.hero-rise{animation:none}
+    .js-anim .reveal{opacity:1!important;translate:none!important;transition:none!important}
   }
 </style>
 </head>
 
-<body class="font-body bg-[#FAFAF7]">
-
+<body class="font-body bg-[#FAFAF7] antialiased">
 <?php include "./navbar.php"; ?>
 
 <!-- ============ HERO ============ -->
 <section class="relative overflow-hidden bg-dreizack-dark">
-  <div class="absolute inset-0 overflow-hidden">
-    <img src="./assets/redesignFreame.jpg"
-         onerror="this.onerror=null;this.src='https://picsum.photos/id/1076/1600/900';"
-         alt="Formwork re-designing service"
-         class="hero-zoom w-full h-full object-cover opacity-30">
-    <div class="absolute inset-0 bg-gradient-to-r from-dreizack-dark via-dreizack-dark/85 to-dreizack-dark/40"></div>
-  </div>
+  <img src="./assets/redesignFreame.jpg" onerror="this.onerror=null;this.src='https://picsum.photos/id/1076/1600/900';" alt="" class="hero-zoom absolute inset-0 w-full h-full object-cover opacity-40">
+  <div class="absolute inset-0 bg-gradient-to-r from-dreizack-dark via-dreizack-dark/85 to-dreizack-dark/30"></div>
+  <div class="panel-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_right,black,transparent_70%)]" aria-hidden="true"></div>
 
-  <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
-    <nav class="hero-rise flex items-center gap-2 text-[13.5px] font-heading font-semibold text-white/60 mb-6" style="--hd:100ms">
-      <a href="./index.php" class="hover:text-dreizack-gold transition-colors">Home</a>
-      <span>/</span>
-      <span class="text-white/40">Services</span>
-      <span>/</span>
+  <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 py-20 sm:py-24 lg:py-32">
+    <nav aria-label="Breadcrumb" class="hero-rise flex items-center gap-2 text-sm text-white/70" style="--hd:100ms">
+      <a href="./index.php" class="hover:text-white transition-colors">Home</a>
+      <span class="text-white/40">/</span>
+      <span class="text-white/50">Services</span>
+      <span class="text-white/40">/</span>
       <span class="text-dreizack-gold">Formwork Re-designing</span>
     </nav>
 
-    <p class="hero-rise text-dreizack-gold text-[13px] font-heading font-bold tracking-wide uppercase mb-4" style="--hd:220ms">
-      Service
+    <h1 class="hero-rise font-heading font-extrabold text-white text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-5 mb-6 max-w-3xl" style="--hd:250ms">Formwork Re-designing</h1>
+
+    <p class="hero-rise text-white/80 text-base sm:text-lg leading-relaxed max-w-xl mb-9" style="--hd:420ms">
+      Re-engineer existing formwork layouts to suit changing project requirements, improve usability and create a more efficient path from design to site execution.
     </p>
 
-    <h1 class="hero-rise font-heading font-extrabold text-white text-[36px] sm:text-[52px] leading-[1.08] max-w-3xl mb-6" style="--hd:340ms">
-      Formwork Re-designing
-    </h1>
-
-    <p class="hero-rise text-white/75 text-[16px] sm:text-[17px] leading-relaxed max-w-xl mb-9" style="--hd:480ms">
-      Re-engineer existing formwork layouts to suit changing project requirements,
-      improve usability and create a more efficient path from design to site execution.
-    </p>
-
-    <div class="hero-rise flex flex-wrap items-center gap-4" style="--hd:640ms">
-      <a href="#enquire"
-         class="inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
-                bg-gradient-to-br from-dreizack-green to-dreizack-lime
-                shadow-[0_6px_16px_-6px_rgba(2,176,86,0.5)]
-                hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-6px_rgba(2,176,86,0.6)]
-                hover:brightness-105 transition-all duration-200">
-        Discuss Your Project
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
+    <div class="hero-rise flex flex-wrap items-center gap-4" style="--hd:580ms">
+      <a href="#enquire" class="inline-flex items-center gap-2 font-heading font-bold text-[15px] text-dreizack-dark px-7 py-3.5 rounded-lg bg-dreizack-gold hover:bg-white transition-colors duration-200">
+        Discuss your project
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
-
-      <a href="#process"
-         class="inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
-                border border-white/30 hover:bg-white/10 transition-colors duration-200">
-        View the Process
-      </a>
+      <a href="#process" class="inline-flex items-center font-heading font-bold text-[15px] text-white px-7 py-3.5 rounded-lg border border-white/40 hover:bg-white hover:text-dreizack-dark transition-colors duration-200">View the process</a>
     </div>
   </div>
 </section>
 
 <!-- ============ OVERVIEW ============ -->
 <section class="relative">
-  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
-      <div class="ov-text">
-        <p class="text-dreizack-green text-[13px] font-heading font-bold tracking-wide uppercase mb-3">
-          Overview
-        </p>
+      <div>
+        <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] mb-6">Existing formwork. Re-engineered for the project.</h2>
+        <p data-r class="text-[#3d4a44] text-[16px] leading-[1.75] mb-4">Formwork requirements can change as project geometry, floor plans, construction sequences and site conditions evolve. Re-designing provides a structured way to adapt an existing system instead of starting from zero.</p>
+        <p data-r class="text-[#3d4a44] text-[16px] leading-[1.75] mb-9">Our approach focuses on understanding the current formwork inventory, identifying the required changes and developing a practical configuration that can be taken forward for project execution.</p>
 
-        <h2 class="font-heading font-extrabold text-dreizack-dark text-[28px] sm:text-[34px] leading-[1.15] mb-5">
-          Existing formwork. Re-engineered for the project.
-        </h2>
-
-        <p class="text-[#5a655f] text-[15px] leading-relaxed mb-4">
-          Formwork requirements can change as project geometry, floor plans,
-          construction sequences and site conditions evolve. Re-designing provides
-          a structured way to adapt an existing system instead of starting from zero.
-        </p>
-
-        <p class="text-[#5a655f] text-[15px] leading-relaxed mb-8">
-          Our approach focuses on understanding the current formwork inventory,
-          identifying the required changes and developing a practical configuration
-          that can be taken forward for project execution.
-        </p>
-
-        <div class="ov-stats grid grid-cols-2 sm:grid-cols-4 gap-6">
-          <div>
-            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">01</p>
-            <p class="text-[#5a655f] text-[13px]">Review</p>
+        <div data-r class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-dreizack-dark/10 border border-dreizack-dark/10 rounded-xl overflow-hidden">
+          <?php foreach($steps as $i=>$s): ?>
+          <div class="bg-white p-5">
+            <p class="font-heading font-extrabold text-dreizack-green text-3xl leading-none">0<?= $i+1 ?></p>
+            <p class="font-heading font-bold text-dreizack-dark text-[15px] mt-3"><?= $s[0] ?></p>
           </div>
-          <div>
-            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">02</p>
-            <p class="text-[#5a655f] text-[13px]">Analyse</p>
-          </div>
-          <div>
-            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">03</p>
-            <p class="text-[#5a655f] text-[13px]">Re-design</p>
-          </div>
-          <div>
-            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">04</p>
-            <p class="text-[#5a655f] text-[13px]">Implement</p>
-          </div>
+          <?php endforeach; ?>
         </div>
       </div>
 
-      <div class="ov-img relative aspect-[4/3] rounded-2xl overflow-hidden">
-        <img src="./assets/redesignFreame5.avif"
-             onerror="this.onerror=null;this.src='https://picsum.photos/id/1078/800/600';"
-             alt="Formwork redesigning"
-             class="w-full h-full object-cover">
+      <div data-r class="relative">
+        <div class="absolute -bottom-5 -right-5 w-full h-full border-2 border-dreizack-gold hidden sm:block" aria-hidden="true"></div>
+        <div class="relative aspect-[4/3] overflow-hidden bg-dreizack-dark shadow-2xl">
+          <img src="./assets/redesignFreame5.avif" onerror="this.onerror=null;this.src='https://picsum.photos/id/1078/800/600';" alt="Formwork redesigning" class="w-full h-full object-cover">
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ============ SERVICE FEATURES ============ -->
-<section class="relative bg-[#f7f8f6]">
-  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-24">
-
-    <div class="sec-head max-w-xl mb-12 lg:mb-14">
-      <p class="text-dreizack-green text-[13px] font-heading font-bold tracking-wide uppercase mb-3">
-        What We Do
-      </p>
-
-      <h2 class="font-heading font-extrabold text-dreizack-dark text-[28px] sm:text-[34px] leading-[1.15]">
-        Engineering support for smarter formwork adaptation
-      </h2>
-    </div>
-
+<!-- ============ WHAT WE DO ============ -->
+<section class="relative bg-[#f1f3ef]">
+  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
+    <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-12 lg:mb-14">Engineering support for smarter formwork adaptation</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19 19 4"></path>
-            <path d="m6 6 12 12"></path>
-            <path d="M4 4h5v5"></path>
-            <path d="M15 15h5v5"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Existing System Review
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Review available panels, components and existing layouts to understand
-          what can be retained, modified or reconfigured.
-        </p>
+      <?php foreach($feats as $f): ?>
+      <div data-r class="tile bg-white rounded-xl border border-dreizack-dark/10 p-7 hover:shadow-xl transition-shadow duration-300">
+        <div class="tile-icon w-12 h-12 rounded-lg bg-dreizack-dark text-dreizack-gold flex items-center justify-center mb-5 transition-colors duration-300"><?= ico($f[2]) ?></div>
+        <h3 class="font-heading font-bold text-dreizack-dark text-[18px] mb-2"><?= $f[0] ?></h3>
+        <p class="text-[#5a655f] text-[15px] leading-relaxed"><?= $f[1] ?></p>
       </div>
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8"></circle>
-            <path d="M12 8v4l3 2"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Requirement Analysis
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Translate project geometry and construction requirements into practical
-          formwork design considerations.
-        </p>
-      </div>
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19 19 5"></path>
-            <path d="M7 5h12v12"></path>
-            <path d="M5 5v14h14"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Layout Re-design
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Develop revised layouts around the required geometry, sequence and
-          available formwork components.
-        </p>
-      </div>
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 17h16"></path>
-            <path d="M4 7h16"></path>
-            <path d="M8 3v18"></path>
-            <path d="M16 3v18"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Panel Optimisation
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Look for opportunities to organise panel sizes and configurations for
-          practical handling and repeat use.
-        </p>
-      </div>
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 18 18 4"></path>
-            <path d="m14 4 4 4"></path>
-            <path d="M5 19h5"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Modification Planning
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Identify areas where existing components may need modification or
-          additional elements to meet the revised design.
-        </p>
-      </div>
-
-      <div class="feat-card group relative flex flex-col p-7 bg-white border border-dreizack-dark/10 rounded-2xl
-                  hover:border-dreizack-green/40 hover:shadow-[0_20px_40px_-20px_rgba(0,72,45,0.25)]
-                  hover:-translate-y-1.5 transition-all duration-300">
-        <div class="icon-pop w-14 h-14 mb-6 rounded-xl bg-dreizack-dark flex items-center justify-center
-                    group-hover:bg-dreizack-green transition-colors duration-300">
-          <svg class="w-6 h-6 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"></path>
-            <path d="m9 12 2 2 4-4"></path>
-          </svg>
-        </div>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2.5">
-          Design Review
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Review the proposed configuration before it moves toward fabrication,
-          modification or site implementation.
-        </p>
-      </div>
-
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section id="process" class="relative">
-  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-24">
+<section id="process" class="relative bg-dreizack-dark overflow-hidden">
+  <div class="panel-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
+    <h2 data-r class="font-heading font-extrabold text-white text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-14">From existing layout to revised formwork design</h2>
 
-    <div class="sec-head max-w-xl mb-12 lg:mb-14">
-      <p class="text-dreizack-green text-[13px] font-heading font-bold tracking-wide uppercase mb-3">
-        Our Process
-      </p>
+    <ol class="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
+      <div class="hidden md:block absolute top-6 left-6 right-6 h-px bg-white/20" aria-hidden="true"></div>
+      <?php foreach($steps as $i=>$s): $last = $i===count($steps)-1; ?>
+      <li data-r class="relative">
+        <span class="w-12 h-12 rounded-full flex items-center justify-center font-heading font-extrabold text-[16px] <?= $last ? 'bg-dreizack-gold text-dreizack-dark' : 'bg-dreizack-dark border border-white/30 text-dreizack-gold' ?>">0<?= $i+1 ?></span>
+        <h3 class="font-heading font-bold text-white text-[19px] mt-5 mb-2"><?= $s[0] ?></h3>
+        <p class="text-white/70 text-[15px] leading-relaxed max-w-[260px]"><?= $s[1] ?></p>
+      </li>
+      <?php endforeach; ?>
+    </ol>
+  </div>
+</section>
 
-      <h2 class="font-heading font-extrabold text-dreizack-dark text-[28px] sm:text-[34px] leading-[1.15]">
-        From existing layout to revised formwork design
-      </h2>
-    </div>
+<!-- ============ BENEFITS ============ -->
+<section class="relative">
+  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-
-      <div class="step-card relative p-6 rounded-2xl border border-dreizack-dark/10 bg-[#f7f8f6]">
-        <p class="font-heading font-extrabold text-dreizack-green text-[14px] mb-4">STEP 01</p>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2">
-          Review
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Understand the existing system, drawings, components and project inputs.
-        </p>
+      <div data-r class="relative order-2 lg:order-1">
+        <div class="absolute -bottom-5 -left-5 w-full h-full border-2 border-dreizack-gold hidden sm:block" aria-hidden="true"></div>
+        <div class="relative aspect-[4/3] overflow-hidden bg-dreizack-dark shadow-2xl">
+          <img src="./assets/redesignFreame.jpg" onerror="this.onerror=null;this.src='https://picsum.photos/id/1080/800/600';" alt="Formwork design process" class="w-full h-full object-cover">
+        </div>
       </div>
 
-      <div class="step-card relative p-6 rounded-2xl border border-dreizack-dark/10 bg-[#f7f8f6]">
-        <p class="font-heading font-extrabold text-dreizack-green text-[14px] mb-4">STEP 02</p>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2">
-          Analyse
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Identify constraints, gaps and opportunities within the current arrangement.
-        </p>
-      </div>
-
-      <div class="step-card relative p-6 rounded-2xl border border-dreizack-dark/10 bg-[#f7f8f6]">
-        <p class="font-heading font-extrabold text-dreizack-green text-[14px] mb-4">STEP 03</p>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2">
-          Re-design
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Develop the revised configuration around the project requirements.
-        </p>
-      </div>
-
-      <div class="step-card relative p-6 rounded-2xl border border-dreizack-dark/10 bg-[#f7f8f6]">
-        <p class="font-heading font-extrabold text-dreizack-green text-[14px] mb-4">STEP 04</p>
-        <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-2">
-          Implement
-        </h3>
-        <p class="text-[#5a655f] text-[14px] leading-relaxed">
-          Take the approved design forward for modification, preparation or site use.
-        </p>
+      <div class="order-1 lg:order-2">
+        <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] mb-8">Adapt the system instead of rebuilding the approach</h2>
+        <div class="space-y-6">
+          <?php foreach($benefits as $b): ?>
+          <div data-r class="flex gap-4">
+            <div class="shrink-0 w-11 h-11 rounded-lg bg-dreizack-dark text-dreizack-gold flex items-center justify-center"><?= ico($b[2],'w-5 h-5') ?></div>
+            <div>
+              <h3 class="font-heading font-bold text-dreizack-dark text-[17px] mb-1"><?= $b[0] ?></h3>
+              <p class="text-[#5a655f] text-[15px] leading-relaxed"><?= $b[1] ?></p>
+            </div>
+          </div>
+          <?php endforeach; ?>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
-<section class="relative bg-[#f7f8f6]">
-  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-24">
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-
-      <div class="benefit-img relative aspect-[4/3] rounded-2xl overflow-hidden order-2 lg:order-1">
-        <img src="./assets/redesignFreame.jpg"
-             onerror="this.onerror=null;this.src='https://picsum.photos/id/1080/800/600';"
-             alt="Formwork design process"
-             class="w-full h-full object-cover">
+<!-- ============ APPLICATIONS ============ -->
+<section class="relative bg-[#f1f3ef]">
+  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
+    <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-12 lg:mb-14">When formwork re-designing can help</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <?php foreach($apps as $a): ?>
+      <div data-r class="tile flex items-center gap-4 bg-white rounded-xl border border-dreizack-dark/10 p-6 hover:shadow-xl transition-shadow duration-300">
+        <div class="tile-icon shrink-0 w-12 h-12 rounded-lg bg-dreizack-dark text-dreizack-gold flex items-center justify-center transition-colors duration-300"><?= ico($a[1],'w-5 h-5') ?></div>
+        <p class="font-heading font-bold text-dreizack-dark text-[16px] leading-snug"><?= $a[0] ?></p>
       </div>
-
-      <div class="benefit-text order-1 lg:order-2">
-        <p class="text-dreizack-green text-[13px] font-heading font-bold tracking-wide uppercase mb-3">
-          Why Re-design
-        </p>
-
-        <h2 class="font-heading font-extrabold text-dreizack-dark text-[28px] sm:text-[34px] leading-[1.15] mb-6">
-          Adapt the system instead of rebuilding the approach
-        </h2>
-
-        <div class="benefit-list space-y-5">
-
-          <div class="flex gap-4">
-            <div class="icon-pop shrink-0 w-10 h-10 rounded-lg bg-dreizack-dark flex items-center justify-center">
-              <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v18"></path>
-                <path d="M3 12h18"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-heading font-bold text-dreizack-dark text-[16px] mb-1">
-                Better use of existing equipment
-              </h3>
-              <p class="text-[#5a655f] text-[14px] leading-relaxed">
-                Reconsider existing panels and components around the needs of the
-                current project.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex gap-4">
-            <div class="icon-pop shrink-0 w-10 h-10 rounded-lg bg-dreizack-dark flex items-center justify-center">
-              <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 12h16"></path>
-                <path d="m12 4 8 8-8 8"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-heading font-bold text-dreizack-dark text-[16px] mb-1">
-                Practical site planning
-              </h3>
-              <p class="text-[#5a655f] text-[14px] leading-relaxed">
-                Consider handling, sequencing and repeat use while developing the
-                revised arrangement.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex gap-4">
-            <div class="icon-pop shrink-0 w-10 h-10 rounded-lg bg-dreizack-dark flex items-center justify-center">
-              <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3v18"></path>
-                <path d="M18 3v18"></path>
-                <path d="M3 8h18"></path>
-                <path d="M3 16h18"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-heading font-bold text-dreizack-dark text-[16px] mb-1">
-                Project-specific adaptation
-              </h3>
-              <p class="text-[#5a655f] text-[14px] leading-relaxed">
-                Shape the formwork configuration around the actual project rather
-                than relying on a one-size-fits-all arrangement.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <!-- ============ CTA ============ -->
-<section id="enquire" class="relative bg-dreizack-dark">
-  <div class="cta-inner max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-20 flex flex-col lg:flex-row items-center justify-between gap-8">
-
-    <div>
-      <h2 class="font-heading font-extrabold text-white text-[26px] sm:text-[32px] leading-[1.15] mb-2">
-        Need to adapt your existing formwork?
-      </h2>
-
-      <p class="text-white/65 text-[15px]">
-        Share your project requirements and let our team review the re-design possibilities.
-      </p>
+<section id="enquire" class="relative bg-dreizack-dark overflow-hidden">
+  <div class="panel-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
+  <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <div data-r>
+      <h2 class="font-heading font-extrabold text-white text-[28px] sm:text-[36px] leading-[1.1] mb-3">Need to adapt your existing formwork?</h2>
+      <p class="text-white/70 text-[16px]">Share your project requirements and let our team review the re-design possibilities.</p>
     </div>
-
-    <a href="#"
-       class="shrink-0 inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
-              bg-gradient-to-br from-dreizack-green to-dreizack-lime
-              shadow-[0_6px_16px_-6px_rgba(2,176,86,0.5)]
-              hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-6px_rgba(2,176,86,0.6)]
-              hover:brightness-105 transition-all duration-200">
-      Request a Consultation
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="7" y1="17" x2="17" y2="7"></line>
-        <polyline points="7 7 17 7 17 17"></polyline>
-      </svg>
+    <a data-r href="contact.php" class="shrink-0 self-start lg:self-auto inline-flex items-center gap-2 font-heading font-bold text-[15px] text-dreizack-dark px-8 py-4 rounded-lg bg-dreizack-gold hover:bg-white transition-colors duration-200">
+      Request a consultation
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
-
   </div>
 </section>
-
-<!-- ============ APPLICATIONS ============ -->
-<section class="relative">
-  <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-16 lg:py-24">
-
-    <div class="sec-head max-w-xl mb-12 lg:mb-14">
-      <p class="text-dreizack-green text-[13px] font-heading font-bold tracking-wide uppercase mb-3">
-        Applications
-      </p>
-
-      <h2 class="font-heading font-extrabold text-dreizack-dark text-[28px] sm:text-[34px] leading-[1.15]">
-        When formwork re-designing can help
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-
-      <div class="app-item flex flex-col items-center text-center gap-3 p-6 bg-white border border-dreizack-dark/10 rounded-2xl">
-        <div class="icon-pop w-12 h-12 rounded-xl bg-dreizack-dark flex items-center justify-center">
-          <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="1"></rect>
-            <path d="M9 3v18"></path>
-          </svg>
-        </div>
-        <p class="font-heading font-semibold text-dreizack-dark text-[14px]">Changed Floor Plans</p>
-      </div>
-
-      <div class="app-item flex flex-col items-center text-center gap-3 p-6 bg-white border border-dreizack-dark/10 rounded-2xl">
-        <div class="icon-pop w-12 h-12 rounded-xl bg-dreizack-dark flex items-center justify-center">
-          <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 20V10l16-6v16"></path>
-          </svg>
-        </div>
-        <p class="font-heading font-semibold text-dreizack-dark text-[14px]">New Building Geometry</p>
-      </div>
-
-      <div class="app-item flex flex-col items-center text-center gap-3 p-6 bg-white border border-dreizack-dark/10 rounded-2xl">
-        <div class="icon-pop w-12 h-12 rounded-xl bg-dreizack-dark flex items-center justify-center">
-          <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="7" y="2" width="10" height="20" rx="1"></rect>
-          </svg>
-        </div>
-        <p class="font-heading font-semibold text-dreizack-dark text-[14px]">Existing Inventory</p>
-      </div>
-
-      <div class="app-item flex flex-col items-center text-center gap-3 p-6 bg-white border border-dreizack-dark/10 rounded-2xl">
-        <div class="icon-pop w-12 h-12 rounded-xl bg-dreizack-dark flex items-center justify-center">
-          <svg class="w-5 h-5 text-dreizack-gold" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8"></circle>
-          </svg>
-        </div>
-        <p class="font-heading font-semibold text-dreizack-dark text-[14px]">Construction Changes</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
 
 <?php include './footer.php'; ?>
 
-<!-- ============ ANIMATIONS (JS) ============ -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* 1. Scroll progress bar */
   const bar = document.createElement('div');
   bar.id = 'scrollProgress';
   document.body.appendChild(bar);
@@ -604,66 +266,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (reduce) return;
   document.documentElement.classList.add('js-anim');
-
-  /* 2. Choose what reveals, and in what order */
-  const reveal = (els, cls = '', step = 90) =>
-    els.forEach((el, i) => {
-      el.classList.add('reveal');
-      cls.split(' ').filter(Boolean).forEach(c => el.classList.add(c));
-      el.style.setProperty('--d', `${i * step}ms`);
-    });
-
-  // Section headings (eyebrow + title)
-  $$('.sec-head').forEach(h => reveal([...h.children], '', 110));
-
-  // Overview: text lines stagger, image from the right
-  const ovText = document.querySelector('.ov-text');
-  if (ovText) reveal([...ovText.children], '', 100);
-  const ovImg = document.querySelector('.ov-img');
-  if (ovImg) reveal([ovImg], 'from-right');
-
-  // Why Re-design: image from the left, heading lines then each benefit in turn
-  const bImg = document.querySelector('.benefit-img');
-  if (bImg) reveal([bImg], 'from-left');
-  const bText = document.querySelector('.benefit-text');
-  if (bText) {
-    const items = [...bText.children].flatMap(c => c.classList.contains('benefit-list') ? [...c.children] : [c]);
-    reveal(items, '', 110);
-  }
-
-  // Grids: stagger within each group
-  const group = (sel, cls, step) => {
-    const groups = new Map();
-    $$(sel).forEach(el => {
-      if (!groups.has(el.parentElement)) groups.set(el.parentElement, []);
-      groups.get(el.parentElement).push(el);
-    });
-    groups.forEach(list => reveal(list, cls, step));
-  };
-  group('.feat-card', '', 100);
-  group('.step-card', '', 140);
-  group('.app-item', 'pop', 100);
-
-  // CTA banner: text, then button
-  const cta = document.querySelector('.cta-inner');
-  if (cta) reveal([...cta.children], '', 150);
-
-  /* 3. Trigger on scroll; clean up afterwards so your hover styles take over */
-  const io = new IntersectionObserver((entries) => {
+  const els = [...document.querySelectorAll('[data-r]')];
+  els.forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.hasAttribute('data-r'));
+    el.classList.add('reveal');
+    el.style.setProperty('--d', `${sibs.indexOf(el) * 100}ms`);
+  });
+  const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      const el = e.target;
-      el.classList.add('in');
-      io.unobserve(el);
-      const delay = parseFloat(el.style.getPropertyValue('--d')) || 0;
-      setTimeout(() => {
-        el.classList.remove('reveal', 'from-left', 'from-right', 'pop', 'in');
-        el.style.removeProperty('--d');
-      }, delay + 1100);
+      e.target.classList.add('in');
+      io.unobserve(e.target);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-
-  $$('.reveal').forEach(el => io.observe(el));
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => io.observe(el));
 });
 </script>
 

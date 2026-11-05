@@ -112,10 +112,10 @@
   <div id="mobileMenu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 ease-in-out
               bg-white border-b border-dreizack-dark/10 shadow-[0_18px_30px_-18px_rgba(0,72,45,0.25)]">
     <nav class="flex flex-col px-5 pb-6 pt-2">
-      <a href="#" class="flex items-center justify-between font-heading font-semibold text-[16.5px] text-[#1A2420] py-4 border-b border-dreizack-dark/10 hover:text-dreizack-green">
+      <a href="./index.php" class="flex items-center justify-between font-heading font-semibold text-[16.5px] text-[#1A2420] py-4 border-b border-dreizack-dark/10 hover:text-dreizack-green">
         Home <span class="text-dreizack-orange font-bold">→</span>
       </a>
-      <a href="#" class="flex items-center justify-between font-heading font-semibold text-[16.5px] text-[#1A2420] py-4 border-b border-dreizack-dark/10 hover:text-dreizack-green">
+      <a href="./aboutus.php" class="flex items-center justify-between font-heading font-semibold text-[16.5px] text-[#1A2420] py-4 border-b border-dreizack-dark/10 hover:text-dreizack-green">
         About Us <span class="text-dreizack-orange font-bold">→</span>
       </a>
 
