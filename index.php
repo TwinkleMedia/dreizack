@@ -120,7 +120,7 @@ $feats = [
 <section class="relative z-10 -mt-10">
   <div class="max-w-[1240px] mx-auto px-6 sm:px-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-dreizack-dark/10 rounded-xl overflow-hidden shadow-xl border border-dreizack-dark/10">
-      <?php foreach([['2017','Established in Mumbai'],['18+','Years of formwork expertise'],['9','Stages from raw material to dispatch'],['2','Core products, 2 support services']] as $s): ?>
+      <?php foreach([['2017','Established in Mumbai'],['18+','Years of formwork expertise'],['9','Stages from raw material to dispatch'],['2','Core products, 3 support services']] as $s): ?>
       <div class="bg-white p-5 sm:p-7">
         <p class="font-heading font-extrabold text-dreizack-green text-3xl sm:text-4xl leading-none"><?= $s[0] ?></p>
         <p class="text-[#5a655f] text-[13.5px] sm:text-[14.5px] mt-2 leading-snug"><?= $s[1] ?></p>
@@ -204,10 +204,11 @@ $feats = [
       <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] mb-4">Support that goes beyond the system</h2>
       <p data-r class="text-[#3d4a44] text-[16px] leading-relaxed">From extending the life of your existing formwork to reshaping it for a new project, our team stays involved long after installation.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
       <?php
       card('./service-refurbishment-program.php','./assets/service1.jpg','Refurbishment Program service','Refurbishment Program','https://picsum.photos/id/1076/700/560');
       card('./service-formwork-redesigning.php','./assets/redesignFreame1.jpg','Formwork Re-designing service','Formwork Re-designing','https://picsum.photos/id/1080/700/560');
+      card('./service-aluminium-formwork-rental.php','./assets/service3.jpg','Aluminium Formwork Rental service','Aluminium Formwork Rental','https://picsum.photos/id/1048/700/560');
       ?>
     </div>
   </div>
