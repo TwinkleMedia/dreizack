@@ -89,15 +89,14 @@ $feats = [
 
   <div class="absolute inset-0 flex items-center pointer-events-none">
     <div class="max-w-[1240px] w-full mx-auto px-6 sm:px-8 sm:pl-20 lg:pl-8">
-      <h1 class="hero-rise font-heading font-extrabold text-white text-[28px] sm:text-4xl lg:text-6xl leading-[1.08] max-w-2xl" style="--hd:150ms">
-        Aluminium formwork for modern RCC construction
+      <h1 class="hero-rise font-heading font-extrabold text-white text-[24px] sm:text-4xl lg:text-6xl leading-[1.08] max-w-2xl" style="--hd:150ms">
+        ALUMINIUM FORMWORK FOR MODERN RCC CONSTRUCTION
       </h1>
       <p class="hero-rise hidden sm:block mt-5 max-w-lg text-white/80 text-lg leading-relaxed" style="--hd:350ms">
-        Monolithic, modular and climbing systems, designed and supported from Mumbai.
+       Giving your aluminium formwork a new life through careful inspection, repair and refurbishment.
       </p>
       <div class="hero-rise mt-6 sm:mt-8 flex flex-wrap gap-3 pointer-events-auto" style="--hd:550ms">
-        <a href="./aluminiumProducts.php" class="bg-dreizack-gold text-dreizack-dark font-heading font-bold px-6 py-3 rounded-lg hover:bg-white transition-colors">View products</a>
-        <a href="contact.php" class="hidden sm:inline-block border border-white/40 text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-white hover:text-dreizack-dark transition-colors">Contact us</a>
+        <a href="./aluminiumProducts.php" class="bg-dreizack-gold text-dreizack-dark font-heading font-bold px-6 py-3 rounded-lg hover:bg-white transition-colors">Contact us</a>
       </div>
     </div>
   </div>
@@ -131,6 +130,7 @@ $feats = [
 </section>
 
 <!-- ============ ABOUT ============ -->
+<!-- ============ ABOUT ============ -->
 <section id="about" class="relative overflow-hidden">
   <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
@@ -145,16 +145,19 @@ $feats = [
       </div>
 
       <div class="lg:col-span-7">
-        <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.1] mb-6 max-w-xl">Technical advantage in modern construction</h2>
+        <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.1] mb-6 max-w-xl">PRACTICAL CARE FOR VALUABLE ASSETS</h2>
         <div class="space-y-4 max-w-xl text-[#3d4a44] text-[16px] leading-[1.75]">
-          <p data-r>Dreizack Formwork Solutions (DFS), based in Mumbai and established in April 2017, provides innovative and reliable solutions for the construction industry. With over 18 years of expertise in Monolithic, Modular and Climbing Formwork Systems, as well as Scaffoldings, we deliver efficient solutions for modern RCC structures.</p>
-          <p data-r>DFS works closely with leading technology and manufacturing partners to provide engineered, cost-effective, and high-quality formwork solutions. Through strong collaboration and technical expertise, we aim to support the advancement of modern civil engineering and construction practices.</p>
+          <p data-r>At Dreizack Formwork Solutions, we understand the value of your aluminium formwork assets. Repeated use, handling, transportation and site conditions can lead to wear, damage and performance issues over time. Our repair and refurbishment services are designed to help assess the condition of existing formwork components and identify suitable repair options.</p>
+          <p data-r>Our focus is on practical workmanship, careful material handling and clear coordination helping clients evaluate whether components can be repaired, refurbished or should be withdrawn from service.</p>
         </div>
-        <div data-r class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-dreizack-dark/10 border border-dreizack-dark/10 rounded-xl overflow-hidden">
-          <?php foreach([['18+ years experience','Expertise across multiple formwork and construction systems.'],['Engineered solutions','Cost-effective and technically advanced for modern construction.'],['Trusted partnerships','Strong collaboration with technology and manufacturing partners.']] as $f): ?>
-          <div class="bg-white p-5">
-            <p class="font-heading font-bold text-dreizack-dark text-[15px] mb-1"><?= $f[0] ?></p>
-            <p class="text-[#5a655f] text-[13.5px] leading-relaxed"><?= $f[1] ?></p>
+        <div data-r class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-px bg-dreizack-dark/10 border border-dreizack-dark/10 rounded-xl overflow-hidden">
+          <?php foreach([
+            ['Our Mission','To support efficient construction operations by helping maintain and restore aluminium formwork through responsible repair and refurbishment practices.'],
+            ['Our Approach','Inspect every component. Identify the right repair. Check the result. Return serviceable material with clear communication.']
+          ] as $f): ?>
+          <div class="bg-white p-6">
+            <p class="font-heading font-bold text-dreizack-dark text-[15px] uppercase tracking-wide mb-2"><?= $f[0] ?></p>
+            <p class="text-[#5a655f] text-[14.5px] leading-relaxed"><?= $f[1] ?></p>
           </div>
           <?php endforeach; ?>
         </div>
@@ -163,12 +166,13 @@ $feats = [
     </div>
   </div>
 </section>
-
 <!-- ============ WHY CHOOSE US ============ -->
 <section class="relative bg-dreizack-dark overflow-hidden">
   <div class="panel-grid absolute inset-0 opacity-50" aria-hidden="true"></div>
   <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
-    <h2 data-r class="font-heading font-extrabold text-white text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-14">Built on precision, backed by people who show up</h2>
+    <h2 data-r class="font-heading font-extrabold text-white text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-14">WHY
+DREIZACK
+MONOLITHIC FORMWORK</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
       <?php foreach($why as $w): ?>
       <div data-r class="border-t-2 border-dreizack-gold pt-6">
@@ -190,8 +194,10 @@ $feats = [
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
       <?php
-      card('./aluminiumProducts.php','./assets/alumframe.jpg','Aluminium Formwork product','Aluminium Formwork','https://picsum.photos/id/1076/700/560');
-      card('./product-safety-screen.php','./assets/safety-screen.jpg','Safety Screen product','Safety Screen','https://picsum.photos/id/1080/700/560');
+      card('./aluminiumProducts.php','./assets/alumframe.jpg','DREIZACK
+SAFETY SCREEN','MONOLITHIC FORMWORK SYSTEM (FULL SET)','https://picsum.photos/id/1076/700/560');
+      card('./product-safety-screen.php','./assets/g7.png','Safety Screen product','DREIZACK
+SAFETY SCREEN','https://picsum.photos/id/1080/700/560');
       ?>
     </div>
   </div>
@@ -206,9 +212,10 @@ $feats = [
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
       <?php
-      card('./service-refurbishment-program.php','./assets/service1.jpg','Refurbishment Program service','Refurbishment Program','https://picsum.photos/id/1076/700/560');
-      card('./service-formwork-redesigning.php','./assets/redesignFreame1.jpg','Formwork Re-designing service','Formwork Re-designing','https://picsum.photos/id/1080/700/560');
-      card('./service-aluminium-formwork-rental.php','./assets/service3.jpg','Aluminium Formwork Rental service','Aluminium Formwork Rental','https://picsum.photos/id/1048/700/560');
+      card('./service-refurbishment-program.php','./assets/service1.jpg','Refurbishment Program service','ALUMINIUM FORMWORK
+REPAIRING &
+REFURBISHMENT','https://picsum.photos/id/1076/700/560');
+
       ?>
     </div>
   </div>
@@ -252,20 +259,76 @@ $feats = [
         <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] leading-[1.1] mb-4">Projects built on the Dreizack system</h2>
         <p data-r class="text-[#3d4a44] text-[16px] leading-relaxed">Where our tie-plate and panel systems have gone to work, across residential towers, commercial builds and infrastructure sites.</p>
       </div>
-      <a href="./projects.html" class="shrink-0 inline-flex items-center gap-2 bg-dreizack-dark text-white font-heading font-bold text-[14px] px-5 py-3 rounded-lg hover:bg-dreizack-green transition-colors w-fit">
-        View all projects
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-      </a>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-      <?php
-      card('./project-skyline-residency.html','./assets/project-01.jpg','Skyline Residency Towers project','Skyline Residency','https://picsum.photos/id/1041/700/560','G+42 Residential Tower','Pune, Maharashtra · Shear walls, columns');
-      card('./project-riverfront-business-park.html','./assets/project-02.jpg','Riverfront Business Park project','Riverfront Business Park','https://picsum.photos/id/1048/700/560','Commercial Complex','Navi Mumbai, Maharashtra · Lift-core walls, retaining walls');
-      card('./project-metro-viaduct.html','./assets/project-03.jpg','Metro viaduct infrastructure project','Metro Viaduct Extension','https://picsum.photos/id/1069/700/560','Infrastructure','Pune, Maharashtra · Columns, staircase');
-      ?>
+
+    <?php
+    // Gallery images: [local path, fallback URL, alt text]
+    $gallery = [
+      ['./assets/g1.jpg','https://picsum.photos/id/1041/800/600','Skyline Residency Towers project'],
+      ['./assets/g2.jpg','https://picsum.photos/id/1048/800/600','Riverfront Business Park project'],
+      ['./assets/g3.jpg','https://picsum.photos/id/1069/800/600','Metro viaduct infrastructure project'],
+      ['./assets/g4.jpg','https://picsum.photos/id/1073/800/600','Aluminium formwork on site'],
+      ['./assets/g5.webp','https://picsum.photos/id/1056/800/600','Residential tower formwork'],
+      ['./assets/g7.png','https://picsum.photos/id/1067/800/600','Commercial construction project'],
+    ];
+    ?>
+
+    <!-- Mobile: swipe carousel | Tablet/Desktop: grid -->
+    <div data-r>
+      <div id="projectGallery"
+           class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth -mx-6 px-6
+                  [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+                  sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 lg:gap-8 sm:overflow-visible">
+        <?php foreach ($gallery as $g): ?>
+        <div class="gallery-item shrink-0 w-[85%] snap-center sm:w-auto sm:shrink group relative aspect-[4/3] overflow-hidden bg-dreizack-dark rounded-xl">
+          <img src="<?= $g[0] ?>"
+               onerror="this.onerror=null;this.src='<?= $g[1] ?>';"
+               alt="<?= $g[2] ?>"
+               loading="lazy"
+               class="w-full h-full object-cover transition-transform duration-500 sm:group-hover:scale-105">
+        </div>
+        <?php endforeach; ?>
+      </div>
+
+      <!-- Dots (mobile only) -->
+      <div id="projectDots" class="flex sm:hidden justify-center gap-2 mt-5" aria-hidden="true">
+        <?php foreach ($gallery as $i => $g): ?>
+        <button type="button" data-dot="<?= $i ?>" class="h-2 rounded-full transition-all duration-300 <?= $i === 0 ? 'w-6 bg-dreizack-gold' : 'w-2 bg-dreizack-dark/20' ?>"></button>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var track = document.getElementById('projectGallery');
+  var dots = document.querySelectorAll('#projectDots [data-dot]');
+  if (!track || !dots.length) return;
+
+  function setActive(i) {
+    dots.forEach(function (d, n) {
+      d.className = 'h-2 rounded-full transition-all duration-300 ' +
+        (n === i ? 'w-6 bg-dreizack-gold' : 'w-2 bg-dreizack-dark/20');
+    });
+  }
+
+  track.addEventListener('scroll', function () {
+    var item = track.querySelector('.gallery-item');
+    if (!item) return;
+    var step = item.offsetWidth + 16; // item width + gap-4
+    setActive(Math.min(dots.length - 1, Math.round(track.scrollLeft / step)));
+  }, { passive: true });
+
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      var item = track.querySelector('.gallery-item');
+      var step = item.offsetWidth + 16;
+      track.scrollTo({ left: step * Number(d.dataset.dot), behavior: 'smooth' });
+    });
+  });
+})();
+</script>
 
 <!-- ============ FEATURES ============ -->
 <section class="relative bg-[#f1f3ef]">

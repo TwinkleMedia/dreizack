@@ -1,3 +1,39 @@
+<?php
+/* ---------- Content (edit here) ---------- */
+function icon($d){return '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';}
+
+function card($href,$img,$alt,$title,$fb,$tag='',$sub=''){
+  echo '<a href="'.$href.'" data-r class="group block overflow-hidden rounded-xl bg-white border border-dreizack-dark/10 shadow-sm hover:shadow-xl transition-shadow duration-300">
+    <div class="relative aspect-[4/3] overflow-hidden bg-dreizack-dark">
+      <img src="'.$img.'" onerror="this.onerror=null;this.src=\''.$fb.'\';" alt="'.$alt.'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-dreizack-dark/60 to-transparent"></div>'
+      .($tag?'<span class="absolute top-4 left-4 bg-dreizack-gold text-dreizack-dark text-[12.5px] font-heading font-bold px-3 py-1.5 rounded-md">'.$tag.'</span>':'').'
+    </div>
+    <div class="flex items-center justify-between gap-4 p-5">
+      <div><h3 class="font-heading font-bold text-dreizack-dark text-[18px] leading-snug">'.$title.'</h3>'.($sub?'<p class="text-[#5a655f] text-[14px] mt-1">'.$sub.'</p>':'').'</div>
+      <span class="shrink-0 w-10 h-10 rounded-full bg-dreizack-dark text-dreizack-gold flex items-center justify-center group-hover:bg-dreizack-gold group-hover:text-dreizack-dark transition-colors duration-200">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </span>
+    </div></a>';
+}
+
+$why = [
+ ['Manufacturing excellence','Advanced machinery and stringent quality controls deliver high-precision, durable formwork that meets global standards.','<path d="M3 21V10l6 4V10l6 4V10l6 4v7Z"/><path d="M3 21h18"/><circle cx="18" cy="6" r="2"/>'],
+ ['End-to-end support','From design consultation to on-site technical assistance and post-sales coordination, we partner with you at every stage.','<path d="M8 12h.01M12 12h.01M16 12h.01"/><path d="M21 12a9 9 0 1 1-4.2-7.6"/><path d="M21 3v6h-6"/>'],
+ ['Experienced team','Seasoned industry veterans bring deep expertise, practical insight and a solution-oriented mindset to every project.','<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-6 6-6s6 2.7 6 6"/><circle cx="17" cy="8.5" r="2.6"/><path d="M15.5 12.2c2.6.3 4.5 2.4 4.5 5.8"/>'],
+ ['Long lifecycle','MDFS formwork is engineered for reuse. A high-quality finish and robust build mean lower long-term costs and better outcomes.','<path d="M17 2l4 4-4 4"/><path d="M21 6H8a5 5 0 0 0 0 10h1"/><path d="M7 22l-4-4 4-4"/><path d="M3 18h13a5 5 0 0 0 0-10h-1"/>'],
+];
+$steps = ['Raw material','Cutting','Multi punching','Multi milling','Robotic welding &amp; FSW','Lacquering','Washing','QR scanning','Dispatch'];
+$feats = [
+ ['Higher number of repetitions','Panels built to be reused pour after pour without losing shape or finish.','<path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 21v-5h5"/>'],
+ ['Faster construction','Quicker assembly and strike times shorten the cycle on every floor.','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'],
+ ['Saving on labour costs and expenses','A smaller crew handles more area, cutting site labour spend.','<circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="15" r="4.5"/>'],
+ ['No wooden wastage','Reusable aluminium panels remove timber shuttering from the site entirely.','<rect x="3" y="9" width="18" height="6" rx="0.5"/><path d="M3 3l18 18"/>'],
+ ['Low investment','A lean upfront cost that pays back quickly across repeat use.','<path d="M6 4h9a3 3 0 0 1 0 6H8"/><path d="M6 4v16"/><path d="M6 13h8"/><path d="M6 20l3-3"/>'],
+];
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,62 +106,36 @@ include "./navbar.php"
   </div>
 </section>
 
-
-<!-- ============ ABOUT US ============ -->
+<!-- ============ ABOUT ============ -->
 <section id="about" class="relative overflow-hidden">
   <div class="max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
 
-      <!-- Image -->
-      <div class="lg:col-span-5 relative reveal">
+      <div class="lg:col-span-5 relative" data-r>
         <div class="absolute -bottom-5 -right-5 w-full h-full border-2 border-dreizack-gold hidden sm:block" aria-hidden="true"></div>
         <div class="relative aspect-[4/5] w-full overflow-hidden bg-dreizack-dark shadow-2xl">
-          <img src="./assets/banner1.webp"
-               onerror="this.onerror=null;this.src='https://picsum.photos/id/1073/900/1100';"
-               alt="MDFS aluminium formwork manufacturing system"
-               class="w-full h-full object-cover">
+          <img src="./assets/banner1.webp" onerror="this.onerror=null;this.src='https://picsum.photos/id/1073/900/1100';" alt="MDFS aluminium formwork manufacturing system" class="w-full h-full object-cover">
           <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-dreizack-dark/90 to-transparent"></div>
-          <div class="absolute bottom-0 left-0 p-6">
-            <p class="font-heading font-extrabold text-white text-xl leading-tight">Dreizack<br>Aluminium Formwork</p>
-          </div>
-          <div class="absolute top-0 left-0 bg-dreizack-gold text-dreizack-dark px-5 py-3">
-            <p class="font-heading font-extrabold text-2xl leading-none">2017</p>
-            <p class="text-xs font-semibold mt-1">Established</p>
-          </div>
+          <p class="absolute bottom-0 left-0 p-6 font-heading font-extrabold text-white text-xl leading-tight">Dreizack<br>Aluminium Formwork</p>
         </div>
       </div>
 
-      <!-- Content -->
       <div class="lg:col-span-7">
-        <h2 class="reveal font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.1] mb-6 max-w-xl" style="--d:80ms">
-          Technical advantage in modern construction
-        </h2>
-
+        <h2 data-r class="font-heading font-extrabold text-dreizack-dark text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.1] mb-6 max-w-xl">PRACTICAL CARE FOR VALUABLE ASSETS</h2>
         <div class="space-y-4 max-w-xl text-[#3d4a44] text-[16px] leading-[1.75]">
-          <p class="reveal" style="--d:160ms">
-            Dreizack Formwork Solutions (DFS), based in Mumbai and established in April 2017, provides innovative and reliable solutions for the construction industry. With over 18 years of expertise in Monolithic, Modular and Climbing Formwork Systems, as well as Scaffoldings, we deliver efficient solutions for modern RCC structures.
-          </p>
-          <p class="reveal" style="--d:240ms">
-            DFS works closely with leading technology and manufacturing partners to provide engineered, cost-effective, and high-quality formwork solutions. Through strong collaboration and technical expertise, we aim to support the advancement of modern civil engineering and construction practices.
-          </p>
+          <p data-r>At Dreizack Formwork Solutions, we understand the value of your aluminium formwork assets. Repeated use, handling, transportation and site conditions can lead to wear, damage and performance issues over time. Our repair and refurbishment services are designed to help assess the condition of existing formwork components and identify suitable repair options.</p>
+          <p data-r>Our focus is on practical workmanship, careful material handling and clear coordination helping clients evaluate whether components can be repaired, refurbished or should be withdrawn from service.</p>
         </div>
-
-        <div class="reveal mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-dreizack-dark/10 border border-dreizack-dark/10 rounded-xl overflow-hidden" style="--d:320ms">
+        <div data-r class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-px bg-dreizack-dark/10 border border-dreizack-dark/10 rounded-xl overflow-hidden">
+          <?php foreach([
+            ['Our Mission','To support efficient construction operations by helping maintain and restore aluminium formwork through responsible repair and refurbishment practices.'],
+            ['Our Approach','Inspect every component. Identify the right repair. Check the result. Return serviceable material with clear communication.']
+          ] as $f): ?>
           <div class="bg-white p-6">
-            <p class="font-heading font-extrabold text-dreizack-green text-4xl leading-none">18+</p>
-            <p class="font-heading font-bold text-dreizack-dark text-[15px] mt-3 mb-1">Years of experience</p>
-            <p class="text-[#5a655f] text-[13.5px] leading-relaxed">Expertise across multiple formwork and construction systems.</p>
+            <p class="font-heading font-bold text-dreizack-dark text-[15px] uppercase tracking-wide mb-2"><?= $f[0] ?></p>
+            <p class="text-[#5a655f] text-[14.5px] leading-relaxed"><?= $f[1] ?></p>
           </div>
-          <div class="bg-white p-6">
-            <p class="font-heading font-extrabold text-dreizack-green text-4xl leading-none">3</p>
-            <p class="font-heading font-bold text-dreizack-dark text-[15px] mt-3 mb-1">Engineered systems</p>
-            <p class="text-[#5a655f] text-[13.5px] leading-relaxed">Monolithic, modular and climbing, cost-effective and technically advanced.</p>
-          </div>
-          <div class="bg-white p-6">
-            <p class="font-heading font-extrabold text-dreizack-green text-4xl leading-none">100%</p>
-            <p class="font-heading font-bold text-dreizack-dark text-[15px] mt-3 mb-1">Partner-backed</p>
-            <p class="text-[#5a655f] text-[13.5px] leading-relaxed">Strong collaboration with technology and manufacturing partners.</p>
-          </div>
+          <?php endforeach; ?>
         </div>
       </div>
 
@@ -133,46 +143,24 @@ include "./navbar.php"
   </div>
 </section>
 
-
-<!-- ============ WHY US ============ -->
+<!-- ============ WHY CHOOSE US ============ -->
 <section class="relative bg-dreizack-dark overflow-hidden">
   <div class="panel-grid absolute inset-0 opacity-50" aria-hidden="true"></div>
   <div class="relative max-w-[1240px] mx-auto px-6 sm:px-8 py-20 lg:py-28">
-
-    <h2 class="reveal font-heading font-extrabold text-white text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-14">
-      Built on precision, backed by people who show up
-    </h2>
-
+    <h2 data-r class="font-heading font-extrabold text-white text-[32px] sm:text-[40px] leading-[1.1] max-w-2xl mb-14">WHY
+DREIZACK
+MONOLITHIC FORMWORK</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-
-      <div class="why-card border-t-2 border-dreizack-gold pt-6">
-        <svg class="w-9 h-9 text-dreizack-gold mb-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V10l6 4v7Z"/><path d="M3 21h18"/><circle cx="18" cy="6" r="2"/></svg>
-        <h3 class="font-heading font-bold text-white text-lg mb-2.5">Manufacturing excellence</h3>
-        <p class="text-white/70 text-[14.5px] leading-relaxed">Advanced machinery and stringent quality controls deliver high-precision, durable formwork that meets global standards.</p>
+      <?php foreach($why as $w): ?>
+      <div data-r class="border-t-2 border-dreizack-gold pt-6">
+        <div class="text-dreizack-gold mb-5 [&>svg]:w-9 [&>svg]:h-9"><?= icon($w[2]) ?></div>
+        <h3 class="font-heading font-bold text-white text-lg mb-2.5"><?= $w[0] ?></h3>
+        <p class="text-white/70 text-[14.5px] leading-relaxed"><?= $w[1] ?></p>
       </div>
-
-      <div class="why-card border-t-2 border-dreizack-gold pt-6">
-        <svg class="w-9 h-9 text-dreizack-gold mb-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h.01M12 12h.01M16 12h.01"/><path d="M21 12a9 9 0 1 1-4.2-7.6"/><path d="M21 3v6h-6"/></svg>
-        <h3 class="font-heading font-bold text-white text-lg mb-2.5">End-to-end support</h3>
-        <p class="text-white/70 text-[14.5px] leading-relaxed">From design consultation to on-site technical assistance and post-sales coordination, we partner with you at every stage.</p>
-      </div>
-
-      <div class="why-card border-t-2 border-dreizack-gold pt-6">
-        <svg class="w-9 h-9 text-dreizack-gold mb-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-6 6-6s6 2.7 6 6"/><circle cx="17" cy="8.5" r="2.6"/><path d="M15.5 12.2c2.6.3 4.5 2.4 4.5 5.8"/></svg>
-        <h3 class="font-heading font-bold text-white text-lg mb-2.5">Experienced team</h3>
-        <p class="text-white/70 text-[14.5px] leading-relaxed">Seasoned industry veterans bring deep expertise, practical insight and a solution-oriented mindset to every project.</p>
-      </div>
-
-      <div class="why-card border-t-2 border-dreizack-gold pt-6">
-        <svg class="w-9 h-9 text-dreizack-gold mb-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M21 6H8a5 5 0 0 0 0 10h1"/><path d="M7 22l-4-4 4-4"/><path d="M3 18h13a5 5 0 0 0 0-10h-1"/></svg>
-        <h3 class="font-heading font-bold text-white text-lg mb-2.5">Long lifecycle</h3>
-        <p class="text-white/70 text-[14.5px] leading-relaxed">Engineered for reuse. A high-quality finish and robust build mean lower long-term costs and better outcomes.</p>
-      </div>
-
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
-
 
 <!-- ============ FEATURES ============ -->
 <section class="relative bg-[#f7f8f6]">
