@@ -166,7 +166,7 @@ tailwind.config = {
       <div data-r class="relative">
         <div class="absolute -bottom-5 -right-5 w-full h-full border-2 border-dreizack-gold hidden sm:block" aria-hidden="true"></div>
         <div class="relative aspect-[4/3] overflow-hidden bg-dreizack-dark shadow-2xl">
-          <img src="./assets/service-refurbishment-overview.jpg" onerror="this.onerror=null;this.src='https://picsum.photos/id/1078/800/600';" alt="Aluminium formwork repair and refurbishment" class="w-full h-full object-cover">
+          <img src="./assets/repair1.png" onerror="this.onerror=null;this.src='https://picsum.photos/id/1078/800/600';" alt="Aluminium formwork repair and refurbishment" class="w-full h-full object-cover">
         </div>
       </div>
 
@@ -202,7 +202,7 @@ tailwind.config = {
       <div data-r class="relative order-2 lg:order-1">
         <div class="absolute -bottom-5 -left-5 w-full h-full border-2 border-dreizack-gold hidden sm:block" aria-hidden="true"></div>
         <div class="relative aspect-[4/3] overflow-hidden bg-dreizack-dark shadow-2xl">
-          <img src="./assets/service-refurbishment-components.jpg" onerror="this.onerror=null;this.src='https://picsum.photos/id/1080/800/600';" alt="Wall, slab, corner and infill formwork panels" class="w-full h-full object-cover">
+          <img src="./assets/repair2.png" onerror="this.onerror=null;this.src='https://picsum.photos/id/1080/800/600';" alt="Wall, slab, corner and infill formwork panels" class="w-full h-full object-cover">
         </div>
       </div>
 
