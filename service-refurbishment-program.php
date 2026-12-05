@@ -134,11 +134,16 @@ tailwind.config = {
     </p>
 
     <div class="hero-rise flex flex-wrap items-center gap-4" style="--hd:580ms">
-      <a href="#enquire" class="inline-flex items-center gap-2 font-heading font-bold text-[15px] text-dreizack-dark px-7 py-3.5 rounded-lg bg-dreizack-gold hover:bg-white transition-colors duration-200">
+      <a href="./contactUs.php" class="inline-flex items-center gap-2 font-heading font-bold text-[15px] text-dreizack-dark px-7 py-3.5 rounded-lg bg-dreizack-gold hover:bg-white transition-colors duration-200">
         Enquire now
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
-      <a href="#process" class="inline-flex items-center font-heading font-bold text-[15px] text-white px-7 py-3.5 rounded-lg border border-white/40 hover:bg-white hover:text-dreizack-dark transition-colors duration-200">Explore the process</a>
+     <a href="./assets/Repairing_Aluminium Framework.pdf"
+         class="inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
+                border border-white/30 hover:bg-white/10 transition-colors duration-200">
+        Download Brochure
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path></svg>
+      </a>
     </div>
   </div>
 </section>

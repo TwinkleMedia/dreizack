@@ -247,7 +247,7 @@ function spec_table($rows) { ?>
     </p>
 
     <div class="hero-rise flex flex-wrap items-center gap-4" style="--hd:640ms">
-      <a href="#enquire"
+      <a href="./contactUs.php"
          class="inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
                 bg-gradient-to-br from-dreizack-green to-dreizack-lime
                 shadow-[0_6px_16px_-6px_rgba(2,176,86,0.5)]
@@ -256,7 +256,7 @@ function spec_table($rows) { ?>
         Get a Quote
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
       </a>
-      <a href="./assets/aluminium-formwork-brochure.pdf"
+      <a href="./assets/Monolithic_Formwork.pdf"
          class="inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
                 border border-white/30 hover:bg-white/10 transition-colors duration-200">
         Download Brochure
@@ -500,7 +500,7 @@ function spec_table($rows) { ?>
       </h2>
       <p class="text-white/65 text-[15px]">Get a technical consultation and a project-specific quote from our team.</p>
     </div>
-    <a href="#"
+    <a href="./contactUs.php"
        class="shrink-0 inline-flex items-center gap-2 font-heading font-bold text-[14.5px] text-white px-7 py-3.5 rounded-lg
               bg-gradient-to-br from-dreizack-green to-dreizack-lime
               shadow-[0_6px_16px_-6px_rgba(2,176,86,0.5)]
