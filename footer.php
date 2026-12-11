@@ -94,21 +94,21 @@
         <h3 class="font-heading font-bold text-white text-[15px] tracking-wide uppercase mb-1">Get In Touch</h3>
 
         <div>
-          <p class="text-dreizack-gold text-[13px] font-semibold tracking-wide uppercase mb-1">Head Office</p>
+          <p class="text-dreizack-gold text-[13px] font-semibold tracking-wide uppercase mb-1">Head Office Address</p>
           <p class="text-white/65 text-[14.5px] leading-relaxed">
-            Dreizack Formwork Solutions LLP Gami Industrial Park, Plot No - C-39, Unit No.68, 5th floor, B1 wing, Pawne MIDC, Navi Mumbai 400710, Maharashtra, India
+            Gami Industrial Park No , C-39 , Unit No.68,5th Floor,B1 Wing ,Pawne MIDC , Navi Mumbai - 400710 , Maharashtra , India 
           </p>
         </div>
 
         <div class="mt-1">
-          <p class="text-dreizack-gold text-[13px] font-semibold tracking-wide uppercase mb-1">Manufacturing</p>
+          <p class="text-dreizack-gold text-[13px] font-semibold tracking-wide uppercase mb-1">Manufacturing Address</p>
           <p class="text-white/65 text-[14.5px] leading-relaxed">
-            Gat No.1540/1419, Shelarwasti, Talawade, Chinchwad, Pune - 411062, Maharashtra, India
+           M.No.1146/1 , Lonikand , Pune-410307 , Maharashtra-India 
           </p>
         </div>
 
         <a href="tel:+911234567890" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">+91 9082007056</a>
-        <a href="mailto:info@dreizack.com" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">project@dreizackinc.com</a>
+        <a href="mailto:info@dreizack.com" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">sales@dreizackinc.com</a>
       </div>
 
     </div>

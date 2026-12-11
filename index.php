@@ -119,7 +119,7 @@ $feats = [
 <section class="relative z-10 -mt-10">
   <div class="max-w-[1240px] mx-auto px-6 sm:px-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-dreizack-dark/10 rounded-xl overflow-hidden shadow-xl border border-dreizack-dark/10">
-      <?php foreach([['2017','Established in Mumbai'],['18+','Years of formwork expertise'],['9','Stages from raw material to dispatch'],['2','Core products, 3 support services']] as $s): ?>
+      <?php foreach([['2017','Established in Mumbai'],['20+','Years of formwork expertise'],['9','Stages from raw material to dispatch'],['2','Core products, 3 support services']] as $s): ?>
       <div class="bg-white p-5 sm:p-7">
         <p class="font-heading font-extrabold text-dreizack-green text-3xl sm:text-4xl leading-none"><?= $s[0] ?></p>
         <p class="text-[#5a655f] text-[13.5px] sm:text-[14.5px] mt-2 leading-snug"><?= $s[1] ?></p>

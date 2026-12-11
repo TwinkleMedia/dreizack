@@ -283,7 +283,7 @@ $pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12
                             <h3 class="font-heading font-bold text-white text-[16px] mb-1">Email us</h3>
 
                             <a href="mailto:project@dreizackinc.com" class="text-white/75 text-[15px] hover:text-dreizack-gold transition-colors break-words">
-                                project@dreizackinc.com
+                               sales@dreizackinc.com
                             </a>
                         </div>
 
@@ -300,7 +300,7 @@ $pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12
                             <h3 class="font-heading font-bold text-white text-[16px] mb-1">Head office</h3>
 
                             <p class="text-white/75 text-[15px] leading-relaxed">
-                                Dreizack Formwork Solutions LLP, Gami Industrial Park, Plot No. C-39, Unit No. 68, 5th Floor, B1 Wing, Pawne MIDC, Navi Mumbai 400710, Maharashtra, India
+                                   Gami Industrial Park No , C-39 , Unit No.68,5th Floor,B1 Wing ,Pawne MIDC , Navi Mumbai - 400710 , Maharashtra , India  
                             </p>
                         </div>
 
@@ -317,7 +317,7 @@ $pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12
                             <h3 class="font-heading font-bold text-white text-[16px] mb-1">Manufacturing HQ</h3>
 
                             <p class="text-white/75 text-[15px] leading-relaxed">
-                                Gat No. 1540/1419, Shelarwasti, Talawade, Chinchwad, Pune 411062, Maharashtra, India
+                                  M.No.1146/1 , Lonikand , Pune-410307 , Maharashtra-India 
                             </p>
                         </div>
 

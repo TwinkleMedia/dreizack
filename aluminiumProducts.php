@@ -79,7 +79,7 @@ $mono_points = [
   'PU premium form finish',
   'T6 6061 alloy of aluminium',
   'Full-welded L-extrusion and FSW',
-  '8–9 support stiffeners per standard panel and side rail, so no undulation forms',
+  '8 support stiffeners per standard panel and side rail, so no undulation forms',
   'Dimension, alignment and hole accuracy',
 ];
 $mono_sizes = ['600 × 100','600 × 1200','600 × 2400','450 × 1200','450 × 2400','450 × 2700'];
@@ -89,7 +89,7 @@ $vert_apps = ['Shear Walls','Retaining Walls','Lift-core Walls','Rectangular / R
 $vert_features = [
   'Aluminium panels in multiple sizes','Robotic & friction welding','Safety in execution','System weight of 19 kg/sqm',
   'Extrusion panel of AL6061-T6','Perfect panel geometry','Standardised panel sizes','High-precision welding in manufacturing',
-  '8–9 heavy support stiffeners per standard panel','Panel load capacity of 60 kN/sqm','Crane-independent system',
+  '8 heavy support stiffeners per standard panel','Panel load capacity of 80 kN/sqm','Crane-independent system',
   'Repairable at site or factory','Higher number of repetitions','Applicable to any vertical application',
 ];
 $vert_benefits = [
@@ -119,7 +119,7 @@ $specs_vert = [
   ['MS Components Average Weight','4–5 kg/sqm'],['Side Rail Hole Pattern','@50 mm c/c – Dreizack pattern along length'],
   ['Total Stiffeners in Single Panel','8 nos'],['Stiffener Type','U-type & H-type handle stiffener'],['Aluminium Extrusion','6061-T6 grade'],
   ['Welding Wire, Electrode & Grade','5356 aluminium grade electrode'],['Welding Type','A) Friction welding  B) Robotic welding  C) Manual welding'],
-  ['Load Capacity of Panel','60 kN/m²'],['Corner Gussets','Triangular gusset'],['Material Hardness','90–100 BHN (Brinell Hardness Number)'],
+  ['Load Capacity of Panel','80 kN/m²'],['Corner Gussets','Triangular gusset'],['Material Hardness','90–100 BHN (Brinell Hardness Number)'],
   ['Ultimate Tensile Strength','310 MPa'],['Estimated Repetitions','200+ nos'],['Concrete Pour Rate','4 m/hour'],['Max Floor Height','3000 mm'],
   ['Hole Diameter','16.5 mm'],['Accessories','As per project requirement, with good quality MS material'],['Wall Ties','38 × 3 mm thick, with plating'],
   ['Fixing Components','MS pin-wedges & other accessories per design'],['Standard Size of Panels','600 × 2400, 450 × 2400, IC 2400, ECV 2400'],
@@ -288,7 +288,7 @@ function spec_table($rows) { ?>
 
         <div class="ov-stats grid grid-cols-3 gap-6">
           <div>
-            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">4 mm</p>
+            <p class="font-heading font-extrabold text-dreizack-dark text-[28px]">4 mm (+ 0.2 mm)</p>
             <p class="text-[#5a655f] text-[13px]">Surface thickness</p>
           </div>
           <div>
