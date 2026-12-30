@@ -265,7 +265,6 @@ REFURBISHMENT','https://picsum.photos/id/1076/700/560');
     // Gallery images: [local path, fallback URL, alt text]
     $gallery = [
       ['./assets/g1.jpg','https://picsum.photos/id/1041/800/600','Skyline Residency Towers project'],
-      ['./assets/g2.jpg','https://picsum.photos/id/1048/800/600','Riverfront Business Park project'],
       ['./assets/g3.jpg','https://picsum.photos/id/1069/800/600','Metro viaduct infrastructure project'],
       ['./assets/g4.jpg','https://picsum.photos/id/1073/800/600','Aluminium formwork on site'],
       ['./assets/g5.webp','https://picsum.photos/id/1056/800/600','Residential tower formwork'],

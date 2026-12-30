@@ -161,7 +161,6 @@ $onsite_files = [
   'alumframe2.jpg',
   'alumframe4.jpg',
   'g1.jpg',
-  'g2.jpg',
   'g3.jpg',
   'g5.webp',
   'redesignFreame3.jpg',
