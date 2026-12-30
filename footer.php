@@ -107,8 +107,8 @@
           </p>
         </div>
 
-        <a href="tel:+911234567890" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">+91 9082007056</a>
-        <a href="mailto:info@dreizack.com" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">sales@dreizackinc.com</a>
+        <a href="tel:+919082007056" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">+91 9082007056</a>
+        <a href="mailto:sales@dreizackinc.com" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">sales@dreizackinc.com</a>
 
         <!-- WhatsApp button -->
         <a href="https://wa.me/919082007056?text=Hello%20Dreizack%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."

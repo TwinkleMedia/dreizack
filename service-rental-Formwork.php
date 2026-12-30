@@ -125,7 +125,7 @@
     <div class="cta-inner mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-8 px-6 py-16 sm:px-8 lg:flex-row lg:items-center lg:py-20">
       <div><h2 class="mb-2 font-heading text-[26px] font-extrabold leading-tight text-white sm:text-[32px]">Planning a project with aluminium formwork?</h2><p class="max-w-2xl text-[15px] leading-relaxed text-white/65">Tell us about your project, required quantities and timeline to discuss rental availability and terms.</p></div>
       <!-- Replace the # below with your actual contact page, email, or enquiry form URL. -->
-      <a href="./contact.php" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-to-br from-dreizack-green to-dreizack-lime px-7 py-3.5 font-heading text-[14.5px] font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105">Request a Rental Quote <span aria-hidden="true">↗</span></a>
+      <a href="./contactUs.php" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-to-br from-dreizack-green to-dreizack-lime px-7 py-3.5 font-heading text-[14.5px] font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105">Request a Rental Quote <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 

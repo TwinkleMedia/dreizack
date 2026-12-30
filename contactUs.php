@@ -282,7 +282,7 @@ $pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12
                         <div class="min-w-0">
                             <h3 class="font-heading font-bold text-white text-[16px] mb-1">Email us</h3>
 
-                            <a href="mailto:project@dreizackinc.com" class="text-white/75 text-[15px] hover:text-dreizack-gold transition-colors break-words">
+                            <a href="mailto:sales@dreizackinc.com" class="text-white/75 text-[15px] hover:text-dreizack-gold transition-colors break-words">
                                sales@dreizackinc.com
                             </a>
                         </div>

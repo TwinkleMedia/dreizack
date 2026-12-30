@@ -344,7 +344,7 @@ REFURBISHMENT','https://picsum.photos/id/1076/700/560');
       <?php endforeach; ?>
       <div data-r class="rounded-xl bg-dreizack-green p-7 flex flex-col justify-between gap-6">
         <h3 class="font-heading font-extrabold text-white text-[22px] leading-snug">Planning a project? Talk to our technical team.</h3>
-        <a href="contact.php" class="self-start bg-dreizack-gold text-dreizack-dark font-heading font-bold px-6 py-3 rounded-lg hover:bg-white transition-colors">Request a quote</a>
+        <a href="contactUs.php" class="self-start bg-dreizack-gold text-dreizack-dark font-heading font-bold px-6 py-3 rounded-lg hover:bg-white transition-colors">Request a quote</a>
       </div>
     </div>
   </div>
