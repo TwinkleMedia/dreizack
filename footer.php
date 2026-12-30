@@ -109,6 +109,14 @@
 
         <a href="tel:+911234567890" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">+91 9082007056</a>
         <a href="mailto:info@dreizack.com" class="text-white/65 hover:text-dreizack-gold text-[14.5px] transition-colors w-fit">sales@dreizackinc.com</a>
+
+        <!-- WhatsApp button -->
+        <a href="https://wa.me/919082007056?text=Hello%20Dreizack%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+           target="_blank" rel="noopener noreferrer" aria-label="Chat with Dreizack on WhatsApp at +91 9082007056"
+           class="mt-2 inline-flex items-center gap-2.5 w-fit px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-dreizack-lime text-dreizack-dark font-heading font-bold text-[14.5px] transition-colors duration-200">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg>
+          Chat on WhatsApp
+        </a>
       </div>
 
     </div>
