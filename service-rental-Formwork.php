@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aluminium Formwork Rental — Dreizack</title>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="./favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="description" content="Explore aluminium formwork rental solutions for construction projects. Discuss your project requirements and rental needs with Dreizack.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

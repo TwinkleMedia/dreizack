@@ -16,6 +16,9 @@ $pin = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us</title>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="./favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
 <style>
     #scrollProgress {

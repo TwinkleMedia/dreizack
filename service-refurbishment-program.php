@@ -55,6 +55,9 @@ $tri = '<svg class="w-3.5 h-3.5 mt-[6px] shrink-0 text-dreizack-lime" viewBox="0
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Repairing &amp; Refurbishment — Dreizack</title>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="./favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">

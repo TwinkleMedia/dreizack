@@ -40,6 +40,9 @@ $feats = [
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>About Us</title>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="./favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 
 <style>
